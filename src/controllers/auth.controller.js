@@ -1,5 +1,6 @@
 const userModel = require("../models/user.models");
 const jwt = require("jsonwebtoken")
+const emailService = require("../services/email.service");
 
 async function registerUser(req, res) {
     try {
@@ -38,7 +39,7 @@ async function registerUser(req, res) {
         await user.save();
 
         res.cookie("token", token);
-        return res.status(201).json({
+        res.status(201).json({
             message: "User registered successfully",
             user: {
                 _id: user._id,
@@ -47,6 +48,10 @@ async function registerUser(req, res) {
             },
             token
         });
+
+        void emailService.sendRegistrationEmail(user.email, user.name)
+            .catch((error) => console.error("Error sending registration email:", error));
+        return;
     } catch (error) {
         if (error && error.name === "ValidationError") {
             return res.status(400).json({
