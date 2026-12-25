@@ -45,7 +45,15 @@ async function sendRegistrationEmail(userEmail, name) {
     const html = `<p>Hello ${name},</p><p>Thank you for registering with <strong>Backend Ledger</strong>! We're excited to have you on board.</p><p>Best regards,<br>The Backend Ledger Team</p>`;
     
     await sendEmail(userEmail, subject, text, html);
+};
+
+async function sendTranctionEmail(userEmail, name, amount, toAccount){
+    const subject = 'Your Backend Ledger transaction is complete';
+    const text = `Hello ${name},\n\nYour transaction has been completed successfully.\nAmount: ${amount}\nTo account: ${toAccount}\n\nBest regards,\nThe Backend Ledger Team`;
+    const html = `<p>Hello ${name},</p><p>Your transaction has been completed successfully.</p><p><strong>Amount:</strong> ${amount}<br><strong>To account:</strong> ${toAccount}</p><p>Best regards,<br>The Backend Ledger Team</p>`;
+
+    await sendEmail(userEmail, subject, text, html);
 }
 
 
-module.exports = {sendRegistrationEmail};
+module.exports = {sendRegistrationEmail, sendTranctionEmail};

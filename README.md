@@ -7,7 +7,7 @@ A REST API built with Node.js, Express, and MongoDB for user authentication and 
 - User registration and login with bcrypt password hashing
 - JWT authentication via a cookie or the `Authorization` header
 - MongoDB account records linked to users
-- Gmail OAuth2 welcome emails after registration
+- Gmail OAuth2 welcome emails after registration and transaction notifications
 - Mongoose timestamps and schema validation
 
 ## Requirements
