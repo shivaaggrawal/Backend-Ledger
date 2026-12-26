@@ -96,9 +96,9 @@ async function createTransactionController(req, res) {
 
     const balance = await fromUserAccount.getBalance();
 
-    if(balance.balance < amount){
+    if(balance < amount){
         return res.status(400).json({
-            message: `Insufficient balance. Current balance is ${balance.balance}`
+            message: `Insufficient balance. Current balance is ${balance}`
         })
     }
 
