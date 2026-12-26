@@ -1,5 +1,5 @@
 const mongoose = require('mongoose');
-const ledgerModel = require('./ledger.models');
+const ledgerModel = require('./ledger.model');
 const { $where } = require('./transaction.model');
 
 const accountSchema = new mongoose.Schema({

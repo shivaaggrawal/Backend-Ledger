@@ -20,6 +20,12 @@ const userSchema = new mongoose.Schema({
         required: [true, "Password is required"],
         minlength: [6, "Password must be at least 6 characters long"],
         select: false // Exclude password from query results by default
+    },
+    systemUser: {
+        type: Boolean,
+        default: false,
+        immutable: true, // This field cannot be changed once set
+        select: false // Exclude systemUser from query results by default
     }
 },{
     timestamps: true // Automatically add createdAt and updatedAt fields

@@ -11,9 +11,11 @@ app.use(cookieParser()); // Middleware to parse cookies
 // Import routes
 const authRoutes = require('./routes/auth.routes'); 
 const accountRoutes = require('./routes/account.routes');
+const transactionRoutes = require('./routes/transaction.routes');
 
 //USE routes
 app.use('/api/auth', authRoutes);
 app.use('/api/accounts', accountRoutes);
+app.use('/api/transactions', transactionRoutes);
 
 module.exports = app;
